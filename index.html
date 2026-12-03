@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101018">
+  <meta name="description" content="BINYAZ MUSIC PLAYER - موزیک پلیر شخصی و آفلاین">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <title>BINYAZ MUSIC PLAYER</title>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand-mark">B</div>
+      <div>
+        <p class="eyebrow">YOUR PERSONAL SOUND</p>
+        <h1>BINYAZ <span>MUSIC PLAYER</span></h1>
+      </div>
+      <button id="installBtn" class="install-btn" hidden>نصب اپ</button>
+    </header>
+
+    <section class="hero">
+      <div class="disc-wrap"><div class="disc"><div class="disc-center">B</div></div></div>
+      <p class="eyebrow">NOW PLAYING</p>
+      <h2 id="trackTitle">هنوز آهنگی انتخاب نشده</h2>
+      <p id="trackArtist" class="muted">آهنگ‌های خودت را اضافه کن</p>
+      <audio id="audio" preload="metadata"></audio>
+
+      <div class="progress-area">
+        <input id="seekBar" type="range" min="0" max="100" value="0" aria-label="موقعیت آهنگ">
+        <div class="time-row"><span id="currentTime">00:00</span><span id="duration">00:00</span></div>
+      </div>
+
+      <div class="controls">
+        <button id="shuffleBtn" class="side-control" aria-label="پخش تصادفی" title="تصادفی">🔀</button>
+        <button id="prevBtn" class="side-control" aria-label="آهنگ قبلی">⏮</button>
+        <button id="playBtn" class="play-btn" aria-label="پخش">▶</button>
+        <button id="nextBtn" class="side-control" aria-label="آهنگ بعدی">⏭</button>
+        <button id="repeatBtn" class="side-control" aria-label="تکرار" title="تکرار">🔁</button>
+      </div>
+      <div class="volume-row"><span>🔉</span><input id="volumeBar" type="range" min="0" max="1" step="0.01" value="0.85"><span>🔊</span></div>
+    </section>
+
+    <section class="library">
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR COLLECTION</p><h3>کتابخانه موسیقی</h3></div>
+        <label class="add-btn">＋ افزودن آهنگ<input id="fileInput" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac" multiple hidden></label>
+      </div>
+      <p id="emptyState" class="empty-state">هنوز آهنگی در کتابخانه نیست.<br>با دکمه «افزودن آهنگ» شروع کن.</p>
+      <ul id="playlist" class="playlist"></ul>
+    </section>
+    <footer>ساخته‌شده با عشق · BINYAZ MUSIC PLAYER</footer>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
